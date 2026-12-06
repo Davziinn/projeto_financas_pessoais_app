@@ -1,0 +1,21 @@
+services:
+  banco:
+    image: postgres:16
+    container_name: financeiro-banco
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${BANCO_NOME}
+      POSTGRES_USER: ${BANCO_USUARIO}
+      POSTGRES_PASSWORD: ${BANCO_SENHA}
+    ports:
+      - "5432:5432"
+    volumes:
+      - dados_banco:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${BANCO_USUARIO} -d ${BANCO_NOME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  dados_banco:
