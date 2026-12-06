@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: finance
+  profiles:
+    default: dev
+  config:
+    import: optional:file:../../.env[.properties]
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+server:
+  port: 8080
