@@ -4,7 +4,9 @@ import br.com.menezes.financas_app.shared.exception.EmailJaCadastradoException;
 import br.com.menezes.financas_app.usuario.mapper.UsuarioMapper;
 import br.com.menezes.financas_app.usuario.model.Usuario;
 import br.com.menezes.financas_app.usuario.repository.UsuarioRepository;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -14,6 +16,9 @@ public class UsuarioServiceImpl implements UsuarioService {
     private final UsuarioRepository usuarioRepository;
     private final UsuarioMapper usuarioMapper;
 
+    private final PasswordEncoder passwordEncoder;
+
+    @Transactional
     @Override
     public Usuario cadastrarUsuario(Usuario dadosUsuario) {
         boolean emailJaCadastrado = usuarioRepository.existsByEmail(dadosUsuario.getEmail());
@@ -21,6 +26,11 @@ public class UsuarioServiceImpl implements UsuarioService {
         if (emailJaCadastrado) {
             throw new EmailJaCadastradoException("Já existe um usuário cadastrado com esse email");
         }
+
+        dadosUsuario = dadosUsuario.toBuilder()
+                .senhaHash(passwordEncoder.encode(dadosUsuario.getSenhaHash()))
+                .indicadorUsuario(true)
+                .build();
 
         return usuarioMapper.toModel(usuarioRepository.save(usuarioMapper.toEntity(dadosUsuario)));
     }
