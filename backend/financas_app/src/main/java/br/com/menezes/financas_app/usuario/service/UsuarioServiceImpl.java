@@ -1,11 +1,13 @@
 package br.com.menezes.financas_app.usuario.service;
 
 import br.com.menezes.financas_app.shared.exception.EmailJaCadastradoException;
+import br.com.menezes.financas_app.shared.exception.UsuarioNaoEncontradoException;
 import br.com.menezes.financas_app.usuario.mapper.UsuarioMapper;
 import br.com.menezes.financas_app.usuario.model.Usuario;
 import br.com.menezes.financas_app.usuario.repository.UsuarioRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -33,5 +35,12 @@ public class UsuarioServiceImpl implements UsuarioService {
                 .build();
 
         return usuarioMapper.toModel(usuarioRepository.save(usuarioMapper.toEntity(dadosUsuario)));
+    }
+
+    @Override
+    public Usuario buscarUsuarioByEmail(String email) {
+        return usuarioMapper.toModel(usuarioRepository.findByEmail(email).orElseThrow(
+                () -> new UsernameNotFoundException("Usuário não encontrado para esse email")
+        ));
     }
 }
