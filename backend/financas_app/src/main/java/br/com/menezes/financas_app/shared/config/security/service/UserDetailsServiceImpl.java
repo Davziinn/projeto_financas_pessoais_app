@@ -1,4 +1,4 @@
-package br.com.menezes.financas_app.shared.config.security;
+package br.com.menezes.financas_app.shared.config.security.service;
 
 import br.com.menezes.financas_app.usuario.service.UsuarioService;
 import lombok.RequiredArgsConstructor;

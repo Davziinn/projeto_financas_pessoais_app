@@ -1,4 +1,4 @@
-package br.com.menezes.financas_app.shared.config.security;
+package br.com.menezes.financas_app.shared.config.security.jwt;
 
 import java.util.Optional;
 
