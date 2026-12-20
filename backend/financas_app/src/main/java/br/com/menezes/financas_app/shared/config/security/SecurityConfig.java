@@ -37,7 +37,7 @@ public class SecurityConfig {
                                 "/api/v1/auth/**",
                                 "/api/v1/usuario").permitAll()
                         .requestMatchers("/error").permitAll()
-                        .anyRequest().permitAll())
+                        .anyRequest().authenticated())
                 .addFilterBefore(new JwtAuthFilter(jwtService), UsernamePasswordAuthenticationFilter.class);
 
         return http.build();

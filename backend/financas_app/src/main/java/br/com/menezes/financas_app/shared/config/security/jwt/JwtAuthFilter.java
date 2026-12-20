@@ -19,7 +19,7 @@ import java.util.Objects;
 @RequiredArgsConstructor
 public class JwtAuthFilter extends OncePerRequestFilter {
 
-    private static final String PREFIXO_BEARER = "Beares ";
+    private static final String PREFIXO_BEARER = "Bearer ";
     private final JwtService jwtService;
 
     @Override
