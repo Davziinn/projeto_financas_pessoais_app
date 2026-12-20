@@ -23,6 +23,8 @@ public class Conta {
     @Builder.Default
     private BigDecimal valorSaldoInicial = BigDecimal.ZERO;
 
+    private BigDecimal valorSaldoAtual;
+
     @Builder.Default
     private boolean indicadorConta = true;
     private LocalDateTime dataCriacao;

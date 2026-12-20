@@ -50,6 +50,7 @@ public class ContaMapperImpl implements ContaMapper {
                 model.getNomeConta(),
                 model.getTipoConta(),
                 model.getValorSaldoInicial(),
+                model.getValorSaldoAtual(),
                 model.isIndicadorConta(),
                 model.getDataCriacao()
         );

@@ -2,8 +2,13 @@ package br.com.menezes.financas_app.conta.service;
 
 import br.com.menezes.financas_app.conta.model.Conta;
 
+import java.util.List;
+
 public interface ContaService {
 
     /* CRIA UMA CONTA (HU04) */
     Conta criarConta (Long sequencialUsuario, Conta conta);
+
+    /* LISTA CONTAS DO USUÁRIO (HU05) */
+    List<Conta> listarContas (Long sequencialUsuario, boolean incluirInativas);
 }

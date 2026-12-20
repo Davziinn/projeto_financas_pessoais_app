@@ -10,6 +10,7 @@ public record ContaResponseDTO(
         String nomeConta,
         TipoConta tipoConta,
         BigDecimal valorSaldoInicial,
+        BigDecimal valorSaldoAtual,
         boolean indicadorConta,
         LocalDateTime dataCriacao
 ) {
