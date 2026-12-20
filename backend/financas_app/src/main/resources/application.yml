@@ -18,6 +18,7 @@ server:
 jwt:
   secret: ${JWT_SECRET}
   expiracao_minutos: 15
+  expiracao_refresh_dias: 30
 
 logging:
   level:

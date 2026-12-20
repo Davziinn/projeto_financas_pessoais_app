@@ -7,4 +7,6 @@ public interface UsuarioService {
     Usuario cadastrarUsuario(Usuario dadosUsuario);
 
     Usuario buscarUsuarioByEmail (String email);
+
+    Usuario buscarUsuarioBySequencial (Long sequencialUsuario);
 }

@@ -33,7 +33,9 @@ public class SecurityConfig {
                 .sessionManagement(sessao -> sessao.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .exceptionHandling(errors -> errors.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 .authorizeHttpRequests(auth -> auth.
-                        requestMatchers(HttpMethod.POST, "/api/v1/auth/login","/api/v1/usuario").permitAll()
+                        requestMatchers(HttpMethod.POST,
+                                "/api/v1/auth/**",
+                                "/api/v1/usuario").permitAll()
                         .requestMatchers("/error").permitAll()
                         .anyRequest().permitAll())
                 .addFilterBefore(new JwtAuthFilter(jwtService), UsernamePasswordAuthenticationFilter.class);

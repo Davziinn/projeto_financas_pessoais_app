@@ -43,4 +43,11 @@ public class UsuarioServiceImpl implements UsuarioService {
                 () -> new UsernameNotFoundException("Usuário não encontrado para esse email")
         ));
     }
+
+    @Override
+    public Usuario buscarUsuarioBySequencial(Long sequencialUsuario) {
+        return usuarioMapper.toModel(usuarioRepository.findById(sequencialUsuario).orElseThrow(
+                () -> new UsuarioNaoEncontradoException("Usuário não encontrado")
+        ));
+    }
 }
