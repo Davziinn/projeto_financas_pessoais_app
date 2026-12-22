@@ -4,12 +4,14 @@ import br.com.menezes.financas_app.conta.mapper.ContaMapper;
 import br.com.menezes.financas_app.conta.model.Conta;
 import br.com.menezes.financas_app.conta.repository.ContaRepository;
 import br.com.menezes.financas_app.shared.exception.ContaJaExisteException;
+import br.com.menezes.financas_app.shared.exception.ContaNaoEncontradaException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -52,6 +54,26 @@ public class ContaServiceImpl implements ContaService {
                 .toList();
     }
 
+    @Override
+    public Conta atualizarConta(Long sequencialUsuario, Long sequencialConta, Conta conta) {
+        exigeUsuario(sequencialUsuario);
+
+        Conta contaEncontrada = contaMapper.toModel(contaRepository.findBySequencialContaAndSequencialUsuario(sequencialConta, sequencialUsuario).orElseThrow(
+                ContaNaoEncontradaException::new
+        ));
+
+        verificaExistenciaConta(contaEncontrada);
+
+        Conta contaAtualizada = contaEncontrada
+                .toBuilder()
+                .nomeConta(conta.getNomeConta() != null ? conta.getNomeConta() : contaEncontrada.getNomeConta())
+                .valorSaldoInicial(conta.getValorSaldoInicial() != null ? conta.getValorSaldoInicial() : contaEncontrada.getValorSaldoInicial())
+                .dataAtualizacao(LocalDateTime.now())
+                .build();
+
+        return contaMapper.toModel(contaRepository.save(contaMapper.toEntity(contaAtualizada)));
+    }
+
     private BigDecimal calcularSaldoAtual (Conta conta) {
         return conta.getValorSaldoAtual();
     }
@@ -71,5 +93,13 @@ public class ContaServiceImpl implements ContaService {
         return incluirInativas
                 ? contaRepository.findBySequencialUsuarioOrderByNomeContaAsc(sequencialUsuario).stream().map(contaMapper::toModel).toList()
                 : contaRepository.findBySequencialUsuarioAndIndicadorContaTrueOrderByNomeContaAsc(sequencialUsuario).stream().map(contaMapper::toModel).toList();
+    }
+
+    private void verificaExistenciaConta (Conta conta) {
+        boolean contaJaExiste = contaRepository.existsBySequencialUsuarioAndNomeContaIgnoreCaseAndSequencialContaNot(conta.getSequencialUsuario(), conta.getNomeConta(), conta.getSequencialConta());
+
+        if (contaJaExiste) {
+            throw new ContaNaoEncontradaException();
+        }
     }
 }

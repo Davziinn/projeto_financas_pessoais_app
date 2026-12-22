@@ -1,5 +1,6 @@
 package br.com.menezes.financas_app.conta.controller;
 
+import br.com.menezes.financas_app.conta.dto.AtualizarContaRequestDTO;
 import br.com.menezes.financas_app.conta.dto.ContaResponseDTO;
 import br.com.menezes.financas_app.conta.dto.CriarContaRequestDTO;
 import br.com.menezes.financas_app.conta.mapper.ContaMapper;
@@ -32,5 +33,10 @@ public class ContaControllerImpl implements ContaController {
     @Override
     public ResponseEntity<List<ContaResponseDTO>> listarContas(@AuthenticationPrincipal Long sequencialUsuario, boolean incluirInativas) {
         return ResponseEntity.ok(contaService.listarContas(sequencialUsuario, incluirInativas).stream().map(contaMapper::toDTO).toList());
+    }
+
+    @Override
+    public ResponseEntity<ContaResponseDTO> atualizarConta(@AuthenticationPrincipal Long sequencialUsuario, Long sequencialConta, AtualizarContaRequestDTO request) {
+        return ResponseEntity.ok(contaMapper.toDTO(contaService.atualizarConta(sequencialUsuario, sequencialConta, contaMapper.toModelAtualizar(request))));
     }
 }

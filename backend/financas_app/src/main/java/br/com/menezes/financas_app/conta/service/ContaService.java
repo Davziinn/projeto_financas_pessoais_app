@@ -11,4 +11,6 @@ public interface ContaService {
 
     /* LISTA CONTAS DO USUÁRIO (HU05) */
     List<Conta> listarContas (Long sequencialUsuario, boolean incluirInativas);
+
+    Conta atualizarConta(Long sequencialUsuario, Long sequencialConta, Conta conta);
 }
