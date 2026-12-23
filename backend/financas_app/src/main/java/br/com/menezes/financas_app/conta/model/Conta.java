@@ -29,4 +29,12 @@ public class Conta {
     private boolean indicadorConta = true;
     private LocalDateTime dataCriacao;
     private LocalDateTime dataAtualizacao;
+
+    public void inativar() {
+        this.indicadorConta = false;
+    }
+
+    public void reativar() {
+        this.indicadorConta = true;
+    }
 }

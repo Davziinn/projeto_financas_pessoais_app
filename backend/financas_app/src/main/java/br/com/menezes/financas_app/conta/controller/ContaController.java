@@ -20,4 +20,10 @@ public interface ContaController {
 
     @PutMapping("/{sequencialConta}")
     ResponseEntity<ContaResponseDTO> atualizarConta (@Valid @AuthenticationPrincipal Long sequencialUsuario, @PathVariable Long sequencialConta, @RequestBody AtualizarContaRequestDTO request);
+
+    @PatchMapping("/{sequencialConta}/inativar")
+    ResponseEntity<ContaResponseDTO> inativarConta (@AuthenticationPrincipal Long sequencialUsuario, @PathVariable Long sequencialConta);
+
+    @PatchMapping("/{sequencialConta}/reativar")
+    ResponseEntity<ContaResponseDTO> reativarConta (@AuthenticationPrincipal Long sequencialUsuario, @PathVariable Long sequencialConta);
 }

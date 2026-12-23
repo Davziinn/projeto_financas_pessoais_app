@@ -39,4 +39,16 @@ public class ContaControllerImpl implements ContaController {
     public ResponseEntity<ContaResponseDTO> atualizarConta(@AuthenticationPrincipal Long sequencialUsuario, Long sequencialConta, AtualizarContaRequestDTO request) {
         return ResponseEntity.ok(contaMapper.toDTO(contaService.atualizarConta(sequencialUsuario, sequencialConta, contaMapper.toModelAtualizar(request))));
     }
+
+    @Override
+    public ResponseEntity<ContaResponseDTO> inativarConta(@AuthenticationPrincipal Long sequencialUsuario, Long sequencialConta) {
+        return ResponseEntity.ok(contaMapper.toDTO(contaService.inativarConta(sequencialConta, sequencialUsuario)));
+    }
+
+    @Override
+    public ResponseEntity<ContaResponseDTO> reativarConta(@AuthenticationPrincipal Long sequencialUsuario, Long sequencialConta) {
+        return ResponseEntity.ok(contaMapper.toDTO(contaService.reativarConta(sequencialConta, sequencialUsuario)));
+    }
+
+
 }

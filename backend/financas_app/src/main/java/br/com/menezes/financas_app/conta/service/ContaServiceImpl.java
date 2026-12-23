@@ -47,7 +47,7 @@ public class ContaServiceImpl implements ContaService {
     public List<Conta> listarContas(Long sequencialUsuario, boolean incluirInativas) {
         exigeUsuario(sequencialUsuario);
 
-        return buscarContasDoUsuario(sequencialUsuario, incluirInativas).stream()
+        return buscarContasAtivasOuInativasDoUsuario(sequencialUsuario, incluirInativas).stream()
                 .map(conta -> conta.toBuilder()
                         .valorSaldoAtual(calcularSaldoAtual(conta))
                         .build())
@@ -58,9 +58,7 @@ public class ContaServiceImpl implements ContaService {
     public Conta atualizarConta(Long sequencialUsuario, Long sequencialConta, Conta conta) {
         exigeUsuario(sequencialUsuario);
 
-        Conta contaEncontrada = contaMapper.toModel(contaRepository.findBySequencialContaAndSequencialUsuario(sequencialConta, sequencialUsuario).orElseThrow(
-                ContaNaoEncontradaException::new
-        ));
+        Conta contaEncontrada = buscarContaDoUsuario(sequencialConta, sequencialUsuario);
 
         verificaExistenciaConta(contaEncontrada);
 
@@ -72,6 +70,20 @@ public class ContaServiceImpl implements ContaService {
                 .build();
 
         return contaMapper.toModel(contaRepository.save(contaMapper.toEntity(contaAtualizada)));
+    }
+
+    @Override
+    public Conta inativarConta(Long sequencialConta, Long sequencialUsuario) {
+        Conta contaEncontrada = buscarContaDoUsuario(sequencialConta, sequencialUsuario);
+        contaEncontrada.inativar();
+        return contaMapper.toModel(contaRepository.save(contaMapper.toEntity(contaEncontrada)));
+    }
+
+    @Override
+    public Conta reativarConta(Long sequencialConta, Long sequencialUsuario) {
+        Conta contaEncontrada = buscarContaDoUsuario(sequencialConta, sequencialUsuario);
+        contaEncontrada.reativar();
+        return contaMapper.toModel(contaRepository.save(contaMapper.toEntity(contaEncontrada)));
     }
 
     private BigDecimal calcularSaldoAtual (Conta conta) {
@@ -89,7 +101,15 @@ public class ContaServiceImpl implements ContaService {
         }
     }
 
-    private List<Conta> buscarContasDoUsuario (Long sequencialUsuario, boolean incluirInativas) {
+    private Conta buscarContaDoUsuario (Long sequencialConta, Long sequenciaUsuario) {
+        exigeUsuario(sequenciaUsuario);
+
+        return contaMapper.toModel(contaRepository.findBySequencialContaAndSequencialUsuario(sequencialConta, sequenciaUsuario).orElseThrow(
+                ContaNaoEncontradaException::new
+        ));
+    }
+
+    private List<Conta> buscarContasAtivasOuInativasDoUsuario (Long sequencialUsuario, boolean incluirInativas) {
         return incluirInativas
                 ? contaRepository.findBySequencialUsuarioOrderByNomeContaAsc(sequencialUsuario).stream().map(contaMapper::toModel).toList()
                 : contaRepository.findBySequencialUsuarioAndIndicadorContaTrueOrderByNomeContaAsc(sequencialUsuario).stream().map(contaMapper::toModel).toList();
